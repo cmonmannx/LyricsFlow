@@ -415,17 +415,46 @@ public final class TitleScene extends Screen {
         return super.keyPressed(e);
     }
 
-    /** Ana menüde tek ölüm efekti: kara delik (uzay temasına uyar). */
-    private static final int MENU_DEATH = 7;
+    /** İlk tıklamada kara delik (uzay temasına uyar); sonra her tıklamada farklı bir efekt. */
+    private static final int FIRST_DEATH = 7;
+    /** Karıştırılmış efekt sırası: hepsi bir kez oynamadan hiçbiri tekrar gelmez. */
+    private static final java.util.ArrayDeque<Integer> DEATH_BAG = new java.util.ArrayDeque<>();
+    private static int lastDeath = -1;
 
-    /** Karaktere tıklandı: kara delik efektini oynatır. */
+    private static int nextDeath() {
+        if (lastDeath < 0) {
+            lastDeath = FIRST_DEATH;
+            return lastDeath;
+        }
+
+        if (DEATH_BAG.isEmpty()) {
+            java.util.List<Integer> all = new java.util.ArrayList<>();
+            for (int k = 1; k < DeathFx.COUNT; k++) {
+                all.add(k);
+            }
+
+            java.util.Collections.shuffle(all);
+            // yeni turun ilki bir öncekinin aynısı olmasın
+            if (all.size() > 1 && all.get(0) == lastDeath) {
+                java.util.Collections.swap(all, 0, all.size() - 1);
+            }
+
+            DEATH_BAG.addAll(all);
+        }
+
+        lastDeath = DEATH_BAG.poll();
+        return lastDeath;
+    }
+
+    /** Karaktere tıklandı: sıradaki ölüm efektini oynatır. */
     private void kill() {
         if (this.stage.dead || DeathFx.menuBusy()) {
             return;
         }
 
-        this.fxName = Ui.tr("lyricsflow.ui.death." + MENU_DEATH);
-        this.stage.kill(Minecraft.getInstance(), MENU_DEATH);
+        int kind = nextDeath();
+        this.fxName = Ui.tr("lyricsflow.ui.death." + kind);
+        this.stage.kill(Minecraft.getInstance(), kind);
     }
 
     static float ease(float x) {

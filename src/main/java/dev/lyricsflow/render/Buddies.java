@@ -256,8 +256,37 @@ public final class Buddies {
 
     /** Menü küçük resmi için: skin hazırsa dokusu, değilse null (yüklemeyi başlatır). */
     public static Identifier thumb(String id) {
+        if (CUSTOM.equals(id) && nameOf(id) == null) {
+            // "Senin seçimin": ad yazılmadıysa kendi skinin
+            return ownSkin();
+        }
+
         Skin s = skin(nameOf(id));
         return s == null ? null : s.tex();
+    }
+
+    private static java.util.function.Supplier<net.minecraft.world.entity.player.PlayerSkin> ownLookup;
+
+    /** Kendi skinin (oyundaysan oyuncunun, değilse hesabın; yüklenmediyse varsayılan). */
+    public static Identifier ownSkin() {
+        Minecraft mc = Minecraft.getInstance();
+        try {
+            if (mc.player != null) {
+                return mc.player.getSkin().body().texturePath();
+            }
+
+            if (ownLookup == null) {
+                ownLookup = mc.getSkinManager().createLookup(mc.getGameProfile(), false);
+            }
+
+            net.minecraft.world.entity.player.PlayerSkin s = ownLookup.get();
+            if (s != null) {
+                return s.body().texturePath();
+            }
+        } catch (Throwable ignored) {
+        }
+
+        return net.minecraft.client.resources.DefaultPlayerSkin.getDefaultTexture();
     }
 
     private static Path cacheDir() {

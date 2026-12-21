@@ -767,7 +767,7 @@ public final class Ui {
 
     /** Kozmetik küçük resmi. Mini karakterlerde indirilen skinin yüzü çizilir; hazır değilse boş çerçeve. */
     static void cosmeticThumb(GuiGraphics g, String id, float x, float y, float size, float a) {
-        if (id.startsWith("buddy_")) {
+        if (id.startsWith("buddy_") || id.equals(dev.lyricsflow.render.Buddies.LEGACY) || id.equals(dev.lyricsflow.render.Buddies.LAZZYQ_ID)) {
             float s = size * 0.66F;
             float fx = x + (size - s) / 2.0F;
             float fy = y + (size - s) / 2.0F;

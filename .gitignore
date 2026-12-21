@@ -43,3 +43,4 @@ teslim/
 # derleme ciktisi (build.ps1)
 /LyricsFlow-*.jar
 build.log
+/LyricsFlow-*.zip

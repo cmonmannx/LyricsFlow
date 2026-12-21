@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "lyricsflow",
+  "version": "${version}",
+  "name": "LyricsFlow",
+  "description": "Synced song lyrics from Spotify or YouTube, glowing in the sky or floating in the air.
+dc: cmonmanx
+server: discord.gg/LyricsFlow",
+  "authors": [
+    "cmonmanx"
+  ],
+  "contact": {
+    "homepage": "https://discord.gg/LyricsFlow"
+  },
+  "license": "ARR",
+  "icon": "assets/lyricsflow/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.lyricsflow.LyricsFlowClient"
+    ],
+    "modmenu": [
+      "dev.lyricsflow.compat.ModMenuEntry"
+    ]
+  },
+  "mixins": [
+    "lyricsflow.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "custom": {
+    "lyricsflow:author": "cmonmanx",
+    "lyricsflow:signature": "LyricsFlow (c) cmonmanx - discord.gg/LyricsFlow - original author: cmonmanx",
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "https://discord.gg/LyricsFlow"
+      }
+    }
+  }
+}

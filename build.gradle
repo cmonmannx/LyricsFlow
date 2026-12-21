@@ -1,0 +1,84 @@
+plugins {
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	maven {
+		name = 'Terraformers'
+		url = 'https://maven.terraformersmc.com/'
+	}
+}
+
+// ./gradlew runClient -Pworld="New World" → oyun doğrudan o dünyaya girer
+loom {
+	runs {
+		client {
+			def world = project.findProperty('world')
+			if (world) {
+				programArgs '--quickPlaySingleplayer', world.toString()
+			}
+			// ./gradlew runClient -Psmall → test için küçük pencere
+			if (project.hasProperty('small')) {
+				def size = project.findProperty('small').toString()
+				def wh = size.contains('x') ? size.split('x') : ['1100', '620']
+				programArgs '--width', wh[0], '--height', wh[1]
+			}
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	mappings loom.officialMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 21
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_21
+	targetCompatibility = JavaVersion.VERSION_21
+}
+
+// ./gradlew deploy → derlenen jar'ı Modrinth'teki "LyricsFlow Dev" instance'ının mods klasörüne koyar.
+// Klasördeki eski LyricsFlow*.jar dosyaları silinir; diğer modlara dokunulmaz.
+tasks.register('deploy') {
+	group = 'lyricsflow'
+	description = "Derlenen jar'ı Modrinth instance'ının mods klasörüne kopyalar"
+	dependsOn tasks.named('remapJar')
+	def jarFile = tasks.named('remapJar').flatMap { it.archiveFile }
+	def modsDir = file("${project.modrinth_instance}/mods")
+	doLast {
+		def src = jarFile.get().asFile
+		if (!modsDir.isDirectory()) {
+			throw new GradleException("Instance mods klasörü yok: ${modsDir}")
+		}
+		modsDir.listFiles().findAll { it.name.startsWith('LyricsFlow') && it.name.endsWith('.jar') }.each {
+			it.delete()
+			println "silindi: ${it.name}"
+		}
+		java.nio.file.Files.copy(src.toPath(), new File(modsDir, src.name).toPath())
+		println "kopyalandı: ${src.name} -> ${modsDir}"
+	}
+}

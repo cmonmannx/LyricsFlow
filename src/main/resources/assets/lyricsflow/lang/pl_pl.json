@@ -1143,5 +1143,13 @@
   "lyricsflow.opt.menu_fx.desc": "Śnieg, płatki, świetliki lub nietoperze w menu",
   "lyricsflow.opt.menu_click_fx": "Efekty kliknięcia",
   "lyricsflow.opt.menu_click_fx.desc": "Mały tematyczny wybuch przy każdym kliknięciu",
-  "lyricsflow.cosmetic.lazzyq": "Lazzyq"
+  "lyricsflow.cosmetic.lazzyq": "Lazzyq",
+  "key.lyricsflow.quick_adjust": "Szybka regulacja (rozmiar ręki / FOV)",
+  "lyricsflow.quick.hint": "Kółko: zmień  ·  LPM: następne  ·  PPM: resetuj  ·  Naciśnij ponownie: zamknij",
+  "lyricsflow.opt.emote_pick": "Ruch",
+  "lyricsflow.emote.muscleup": "Muscle-up",
+  "lyricsflow.opt.emote_try": "Wypróbuj",
+  "lyricsflow.info.emote": "Naciśnij klawisz, a twoja postać wykona wybrany ruch. Muscle-up: z ziemi wysuwa się drążek. Pozostałe to pokazowe ruchy z menu, razem z efektami. Kończy się, gdy idziesz, skaczesz lub naciśniesz klawisz ponownie. Na razie widzisz to tylko ty.",
+  "lyricsflow.opt.quick_adjust": "Szybka regulacja",
+  "lyricsflow.opt.quick_adjust.desc": "Naciśnij klawisz szybkiej regulacji (domyślnie środkowy przycisk myszy) raz, aby otworzyć, i ponownie, aby zamknąć. Gdy jest otwarta: kółko zmienia rozmiar przedmiotu w prawej lub lewej ręce albo FOV, LPM: następne ustawienie, PPM: reset."
 }

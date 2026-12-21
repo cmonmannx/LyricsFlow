@@ -37,6 +37,7 @@ public final class Keys {
     public static KeyMapping aspectUp;
     public static KeyMapping aspectDown;
     public static KeyMapping emote;
+    public static KeyMapping quickAdjust;
     private static boolean movedKeys;
 
     private Keys() {
@@ -51,9 +52,8 @@ public final class Keys {
         previous = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.lyricsflow.previous", Type.KEYSYM, 263, CATEGORY));
         lyricsEarlier = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.lyricsflow.earlier", Type.KEYSYM, 93, CATEGORY));
         lyricsLater = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.lyricsflow.later", Type.KEYSYM, 91, CATEGORY));
-        // Launcher'ın kendi pelerin modu da N'yi kullanır; o kuruluysa bizimki boş başlar.
-        int capesKey = FabricLoader.getInstance().isModLoaded("launcher_capes") ? -1 : 78;
-        capes = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.lyricsflow.capes", Type.KEYSYM, capesKey, CATEGORY));
+        // Kozmetik/pelerin sayfası: varsayılan boş (N emote'un).
+        capes = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.lyricsflow.capes", Type.KEYSYM, -1, CATEGORY));
         // Silah inceleme: R (oyunda boş bir tuş).
         inspect = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.lyricsflow.inspect", Type.KEYSYM, 82, CATEGORY));
         // Serbest bakış: Sol Alt (Mac'te Option), oyunda boş.
@@ -62,8 +62,10 @@ public final class Keys {
         zoom = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.lyricsflow.zoom", Type.KEYSYM, 67, CATEGORY));
         aspectUp = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.lyricsflow.aspect_up", Type.KEYSYM, -1, CATEGORY));
         aspectDown = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.lyricsflow.aspect_down", Type.KEYSYM, -1, CATEGORY));
-        // Emote: B.
-        emote = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.lyricsflow.emote", Type.KEYSYM, 66, CATEGORY));
+        // Emote: N.
+        emote = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.lyricsflow.emote", Type.KEYSYM, 78, CATEGORY));
+        // Hızlı ayar: orta fare tuşu; bas aç, bas kapa (Kontroller'den değiştirilebilir).
+        quickAdjust = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.lyricsflow.quick_adjust", Type.MOUSE, 2, CATEGORY));
     }
 
     private static void moveOldKeys(Minecraft mc) {
@@ -74,6 +76,26 @@ public final class Keys {
             cfg.menuKeyBackToK = true;
             cfg.menuKeyMoved = true;
             if (move(openMenu, "key.keyboard.right.shift")) {
+                KeyMapping.resetMapping();
+                mc.options.save();
+            }
+
+            ConfigManager.save();
+        }
+
+        // Bir kez: N artık emote (pelerin sayfası boş), zoom ve silah inceleme kapalı başlar.
+        if (!cfg.keysV2 && mc.options != null) {
+            cfg.keysV2 = true;
+            cfg.zoomOn = false;
+            cfg.inspectOn = false;
+            boolean changedKeys = false;
+            if ("key.keyboard.n".equals(capes.saveString())) {
+                capes.setKey(capes.getDefaultKey());
+                changedKeys = true;
+            }
+
+            changedKeys |= move(emote, "key.keyboard.b");
+            if (changedKeys) {
                 KeyMapping.resetMapping();
                 mc.options.save();
             }
@@ -198,7 +220,7 @@ public final class Keys {
     }
 
     public static KeyMapping[] all() {
-        return new KeyMapping[]{openMenu, openPlayer, capes, toggle, playPause, next, previous};
+        return new KeyMapping[]{openMenu, openPlayer, capes, toggle, emote, quickAdjust, playPause, next, previous};
     }
 
     private static void nudge(Minecraft mc, int ms) {

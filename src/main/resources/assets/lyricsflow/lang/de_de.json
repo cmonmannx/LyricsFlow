@@ -1143,5 +1143,13 @@
   "lyricsflow.opt.menu_fx.desc": "Schnee, Blüten, Glühwürmchen oder Fledermäuse im Menü",
   "lyricsflow.opt.menu_click_fx": "Klick-Effekte",
   "lyricsflow.opt.menu_click_fx.desc": "Ein kleiner passender Effekt bei jedem Klick",
-  "lyricsflow.cosmetic.lazzyq": "Lazzyq"
+  "lyricsflow.cosmetic.lazzyq": "Lazzyq",
+  "key.lyricsflow.quick_adjust": "Schnelleinstellung (Handgröße / FOV)",
+  "lyricsflow.quick.hint": "Mausrad: ändern  ·  Linksklick: weiter  ·  Rechtsklick: zurücksetzen  ·  Erneut drücken: schließen",
+  "lyricsflow.opt.emote_pick": "Bewegung",
+  "lyricsflow.emote.muscleup": "Muscle-up",
+  "lyricsflow.opt.emote_try": "Ausprobieren",
+  "lyricsflow.info.emote": "Drück die Taste und deine Figur macht die gewählte Bewegung. Muscle-up: Eine Klimmzugstange wächst aus dem Boden. Die anderen sind die Show-Bewegungen aus dem Menü, mit Effekten. Endet, wenn du läufst, springst oder die Taste erneut drückst. Vorerst siehst nur du es.",
+  "lyricsflow.opt.quick_adjust": "Schnelleinstellung",
+  "lyricsflow.opt.quick_adjust.desc": "Drück die Schnelleinstellungstaste (standardmäßig mittlere Maustaste) einmal zum Öffnen und noch einmal zum Schließen. Solange offen: Mausrad ändert die Größe des Gegenstands in der rechten oder linken Hand oder das FOV, Linksklick: nächste Einstellung, Rechtsklick: zurücksetzen."
 }

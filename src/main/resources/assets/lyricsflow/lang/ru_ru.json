@@ -1143,5 +1143,13 @@
   "lyricsflow.opt.menu_fx.desc": "Снег, лепестки, светлячки или летучие мыши в меню",
   "lyricsflow.opt.menu_click_fx": "Эффекты кликов",
   "lyricsflow.opt.menu_click_fx.desc": "Небольшой тематический всплеск при каждом клике",
-  "lyricsflow.cosmetic.lazzyq": "Lazzyq"
+  "lyricsflow.cosmetic.lazzyq": "Lazzyq",
+  "key.lyricsflow.quick_adjust": "Быстрая настройка (рука / FOV)",
+  "lyricsflow.quick.hint": "Колесо: изменить  ·  ЛКМ: далее  ·  ПКМ: сброс  ·  Нажми снова: закрыть",
+  "lyricsflow.opt.emote_pick": "Движение",
+  "lyricsflow.emote.muscleup": "Muscle-up",
+  "lyricsflow.opt.emote_try": "Попробовать",
+  "lyricsflow.info.emote": "Нажми клавишу, и персонаж выполнит выбранное движение. Muscle-up: из земли вырастает турник. Остальные — шоу-движения из меню, вместе с эффектами. Заканчивается, когда идёшь, прыгаешь или снова жмёшь клавишу. Пока это видишь только ты.",
+  "lyricsflow.opt.quick_adjust": "Быстрая настройка",
+  "lyricsflow.opt.quick_adjust.desc": "Нажми клавишу быстрой настройки (по умолчанию средняя кнопка мыши) один раз, чтобы открыть, и ещё раз, чтобы закрыть. Пока открыто: колесо меняет размер предмета в правой или левой руке или FOV, ЛКМ: следующая настройка, ПКМ: сброс."
 }

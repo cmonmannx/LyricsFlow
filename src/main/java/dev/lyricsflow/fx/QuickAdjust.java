@@ -45,40 +45,58 @@ public final class QuickAdjust {
     }
 
     private static boolean usable(Minecraft mc) {
-        return c().quickAdjust && mc.screen == null && mc.getOverlay() == null && mc.player != null;
+        return c().enabled && c().quickAdjust && mc.screen == null && mc.getOverlay() == null && mc.player != null;
     }
 
     private static int target() {
         return Math.floorMod(c().quickTarget, TARGETS.length);
     }
 
+    /** Hızlı ayar tuşu bu fare tuşuna mı atanmış (Kontroller'den değiştirilebilir). */
+    private static boolean isOurMouse(int button) {
+        if (dev.lyricsflow.Keys.quickAdjust == null) {
+            return false;
+        }
+
+        InputConstants.Key k = net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.getBoundKeyOf(dev.lyricsflow.Keys.quickAdjust);
+        return k.getType() == InputConstants.Type.MOUSE && k.getValue() == button;
+    }
+
+    /** Aç / kapa: basınca açılır, tekrar basınca kapanır. */
+    public static void toggle(Minecraft mc) {
+        if (held) {
+            finish();
+        } else if (usable(mc)) {
+            held = true;
+            used = false;
+            changed = false;
+            scrollAcc = 0.0;
+            pressedAt = Util.getMillis();
+        }
+    }
+
+    /** Klavyeye atandıysa: oyun adımında tuş basışlarını işler. */
+    private static void keyTicks(Minecraft mc) {
+        if (dev.lyricsflow.Keys.quickAdjust == null) {
+            return;
+        }
+
+        while (dev.lyricsflow.Keys.quickAdjust.consumeClick()) {
+            if (!isOurMouse(2) && !isOurMouse(3) && !isOurMouse(4)) {
+                toggle(mc);
+            }
+        }
+    }
+
     /** Fare tuşu. true dönerse olay oyuna iletilmez. */
     public static boolean button(Minecraft mc, int button, boolean press) {
-        if (button == 2) {
-            if (press) {
-                if (!usable(mc)) {
-                    return false;
-                }
-
-                held = true;
-                used = false;
-                changed = false;
-                scrollAcc = 0.0;
-                pressedAt = Util.getMillis();
+        if (isOurMouse(button)) {
+            if (press && (held || usable(mc))) {
+                toggle(mc);
                 return true;
             }
 
-            if (!held) {
-                return false;
-            }
-
-            finish();
-            if (!used && Util.getMillis() - pressedAt < TAP_MS) {
-                // teker çevrilmeden bırakıldı: vanilla orta tık (blok seçme) yine çalışsın
-                KeyMapping.click(InputConstants.Type.MOUSE.getOrCreate(2));
-            }
-
-            return true;
+            return held;
         }
 
         if (held && press && (button == 0 || button == 1)) {
@@ -166,6 +184,8 @@ public final class QuickAdjust {
         if (held && !usable(mc)) {
             finish();
         }
+
+        keyTicks(mc);
     }
 
     private static String value(int t) {

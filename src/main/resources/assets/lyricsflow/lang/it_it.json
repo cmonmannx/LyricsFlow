@@ -1143,5 +1143,13 @@
   "lyricsflow.opt.menu_fx.desc": "Neve, petali, lucciole o pipistrelli nel menu",
   "lyricsflow.opt.menu_click_fx": "Effetti al clic",
   "lyricsflow.opt.menu_click_fx.desc": "Una piccola esplosione a tema a ogni clic",
-  "lyricsflow.cosmetic.lazzyq": "Lazzyq"
+  "lyricsflow.cosmetic.lazzyq": "Lazzyq",
+  "key.lyricsflow.quick_adjust": "Regolazione rapida (mano / FOV)",
+  "lyricsflow.quick.hint": "Rotella: cambia  ·  Clic sinistro: successivo  ·  Clic destro: ripristina  ·  Premi di nuovo: chiudi",
+  "lyricsflow.opt.emote_pick": "Movimento",
+  "lyricsflow.emote.muscleup": "Muscle-up",
+  "lyricsflow.opt.emote_try": "Prova",
+  "lyricsflow.info.emote": "Premi il tasto e il tuo personaggio fa il movimento scelto. Muscle-up: una sbarra per trazioni esce dal terreno. Gli altri sono i movimenti spettacolo del menu, con i loro effetti. Finisce quando cammini, salti o premi di nuovo il tasto. Per ora lo vedi solo tu.",
+  "lyricsflow.opt.quick_adjust": "Regolazione rapida",
+  "lyricsflow.opt.quick_adjust.desc": "Premi una volta il tasto di regolazione rapida (tasto centrale di default) per aprirla e di nuovo per chiuderla. Mentre è aperta: la rotella cambia la dimensione dell'oggetto nella mano destra o sinistra o il FOV, clic sinistro: impostazione successiva, clic destro: ripristina."
 }

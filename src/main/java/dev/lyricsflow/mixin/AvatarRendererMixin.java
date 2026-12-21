@@ -38,7 +38,7 @@ public abstract class AvatarRendererMixin {
         }
         Fairy.decorate(state, partialTick);
         // gösteri hareketlerinde eller boş: kılıç, ok gibi gösteri eşyaları elle karışmasın
-        if (MenuPose.appliesTo(state.id) && MenuPose.current() != null && MenuPose.isShow(MenuPose.current())) {
+        if (MenuPose.appliesTo(state.id) && MenuPose.current() != null && MenuPose.isShow(MenuPose.current()) || dev.lyricsflow.fx.Emotes.showing(state.id)) {
             state.rightHandItemState.clear();
             state.leftHandItemState.clear();
             state.rightHandItemStack = net.minecraft.world.item.ItemStack.EMPTY;

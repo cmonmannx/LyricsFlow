@@ -1143,5 +1143,13 @@
   "lyricsflow.opt.menu_fx.desc": "Nieve, pétalos, luciérnagas o murciélagos en el menú",
   "lyricsflow.opt.menu_click_fx": "Efectos al hacer clic",
   "lyricsflow.opt.menu_click_fx.desc": "Una pequeña explosión temática en cada clic",
-  "lyricsflow.cosmetic.lazzyq": "Lazzyq"
+  "lyricsflow.cosmetic.lazzyq": "Lazzyq",
+  "key.lyricsflow.quick_adjust": "Ajuste rápido (tamaño de mano / FOV)",
+  "lyricsflow.quick.hint": "Rueda: cambiar  ·  Clic izq.: siguiente  ·  Clic der.: restablecer  ·  Pulsa otra vez: cerrar",
+  "lyricsflow.opt.emote_pick": "Movimiento",
+  "lyricsflow.emote.muscleup": "Muscle-up",
+  "lyricsflow.opt.emote_try": "Probar",
+  "lyricsflow.info.emote": "Pulsa la tecla y tu personaje hace el movimiento elegido. Muscle-up: sale una barra de dominadas del suelo. Los demás son los movimientos de exhibición del menú, con sus efectos. Termina al caminar, saltar o pulsar la tecla otra vez. Por ahora solo lo ves tú.",
+  "lyricsflow.opt.quick_adjust": "Ajuste rápido",
+  "lyricsflow.opt.quick_adjust.desc": "Pulsa la tecla de ajuste rápido (por defecto el botón central) una vez para abrirlo y otra vez para cerrarlo. Mientras está abierto: la rueda cambia el tamaño del objeto en tu mano derecha o izquierda o el FOV, clic izquierdo: siguiente ajuste, clic derecho: restablecer."
 }

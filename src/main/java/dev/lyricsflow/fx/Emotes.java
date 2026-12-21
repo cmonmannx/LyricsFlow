@@ -31,7 +31,9 @@ import net.minecraft.world.phys.Vec3;
  * Şimdilik yalnızca kendi ekranında görünür.
  */
 public final class Emotes {
-    public static final String[] IDS = {"muscleup"};
+    /** 0: barfiks; geri kalanı menüdeki gösteri hareketleri (efektleriyle). */
+    public static final String[] IDS = {"muscleup", "backflip", "power_up", "arrow", "sword", "levitate"};
+    private static final float SHOW_IN = 0.25F;
     private static final Identifier WHITE = LyricsFlow.id("textures/misc/white.png");
     /** Model pikseli → blok (oyuncu modeli 0.9375 ölçekle çizilir). */
     private static final float K = 0.05859375F;
@@ -50,6 +52,8 @@ public final class Emotes {
     private static float yaw0;
     private static CameraType prevCam;
     private static CameraType setCam;
+    /** Oynayan gösteri hareketi (barfiksse null). */
+    private static String show;
 
     // o anki duruş (her kare bir kez hesaplanır)
     private static long poseNs;
@@ -83,6 +87,8 @@ public final class Emotes {
         if (p == null || mc.level == null) {
             playing = false;
             pending = false;
+            show = null;
+            dev.lyricsflow.anim.MenuPose.stopWorldShow();
             return;
         }
 
@@ -120,9 +126,14 @@ public final class Emotes {
                 || !c().enabled;
             if (broke) {
                 stop();
+            } else if (show != null && (System.nanoTime() - startNs) * 1.0E-9F >= MenuPose.showSeconds(show)) {
+                // gösteri bitti
+                stop();
             }
         } else if ((System.nanoTime() - stopNs) * 1.0E-9F > OUTRO) {
             playing = false;
+            show = null;
+            MenuPose.stopWorldShow();
             if (setCam != null && mc.options.getCameraType() == setCam && prevCam != null) {
                 mc.options.setCameraType(prevCam);
             }
@@ -134,6 +145,16 @@ public final class Emotes {
     private static void start(Minecraft mc, LocalPlayer p) {
         if (!c().enabled || !c().emoteOn || !p.onGround() || p.isPassenger() || !p.isAlive() || p.isSpectator() || p.isSwimming() || p.isFallFlying()) {
             return;
+        }
+
+        String id = IDS[Math.floorMod(c().emoteId, IDS.length)];
+        show = null;
+        if (!"muscleup".equals(id)) {
+            if (!MenuPose.startWorldShow(id)) {
+                return;
+            }
+
+            show = id;
         }
 
         playing = true;
@@ -156,6 +177,11 @@ public final class Emotes {
         if (stopNs == 0L) {
             stopNs = System.nanoTime();
         }
+    }
+
+    /** Bu oyuncu bir gösteri hareketi mi yapıyor (eller boşalsın diye). */
+    public static boolean showing(int entityId) {
+        return show != null && appliesTo(entityId);
     }
 
     public static boolean appliesTo(int entityId) {
@@ -196,6 +222,16 @@ public final class Emotes {
 
         poseNs = now;
         float t = (now - startNs) * 1.0E-9F;
+        if (show != null) {
+            float w = smooth(t / SHOW_IN);
+            if (stopNs != 0L) {
+                w *= 1.0F - smooth((now - stopNs) * 1.0E-9F / OUTRO);
+            }
+
+            MenuPose.worldFrame(t, w);
+            return;
+        }
+
         float arm;
         float lean = 0.0F;
         float sy;
@@ -256,12 +292,22 @@ public final class Emotes {
     public static void applyRoot(PoseStack ps, float bodyRot) {
         pose();
         ps.mulPose(Axis.YP.rotationDegrees(bodyRot - yaw0));
+        if (show != null) {
+            MenuPose.applyWorldRoot(ps);
+            return;
+        }
+
         ps.translate(0.0F, pLift, pBack);
         ps.rotateAround(Axis.XP.rotation(-pLean), 0.0F, SHOULDER * K, 0.0F);
     }
 
     public static void applyModel(HumanoidModel<?> m) {
         pose();
+        if (show != null) {
+            MenuPose.applyWorldModel(m);
+            return;
+        }
+
         ModelPart[] parts = {m.head, m.body, m.rightArm, m.leftArm, m.rightLeg, m.leftLeg};
         for (ModelPart p : parts) {
             p.resetPose();
@@ -278,6 +324,10 @@ public final class Emotes {
     public static void renderWorld(PoseStack ps, MultiBufferSource buffers) {
         Minecraft mc = Minecraft.getInstance();
         if (!playing || mc.level == null || ps == null || buffers == null) {
+            return;
+        }
+
+        if (show != null) {
             return;
         }
 

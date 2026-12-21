@@ -1402,7 +1402,7 @@ final class Pages {
         }
 
         l.add(new Ui.Section("lyricsflow.section.view_quick"));
-        l.add(new Ui.Card().add(new Ui.Toggle("lyricsflow.opt.quick_adjust", "lyricsflow.opt.quick_adjust.desc", () -> c().quickAdjust, v -> c().quickAdjust = v)));
+        l.add(new Ui.Card().add(new Ui.Toggle("lyricsflow.opt.quick_adjust", "lyricsflow.opt.quick_adjust.desc", () -> c().quickAdjust, v -> c().quickAdjust = v)).add(new Ui.KeyBind("key.lyricsflow.quick_adjust", null, Keys.quickAdjust)));
         l.add(new Ui.Section("lyricsflow.section.freelook"));
         Ui.Card free = new Ui.Card().add(new Ui.Toggle("lyricsflow.opt.freelook", "lyricsflow.opt.freelook.desc", () -> c().freelookOn, v -> {
             c().freelookOn = v;
@@ -1693,6 +1693,17 @@ final class Pages {
         l.add(keys);
     }
 
+    /** Emote adları: barfiks + menüdeki gösteri hareketleri. */
+    private static String[] emoteNames() {
+        String[] ids = dev.lyricsflow.fx.Emotes.IDS;
+        String[] out = new String[ids.length];
+        for (int i = 0; i < ids.length; i++) {
+            out[i] = "muscleup".equals(ids[i]) ? "lyricsflow.emote.muscleup" : "lyricsflow.ui.show." + ids[i];
+        }
+
+        return out;
+    }
+
     /** Peri, prizma aurası ve zırhı gizle (Anubis Titans'tan). */
     private static void companions(List<Ui.Widget> l, LyricsFlowScreen screen) {
         l.add(new Ui.Section("lyricsflow.section.emote"));
@@ -1701,6 +1712,7 @@ final class Pages {
             new Ui.Card()
                 .add(new Ui.Toggle("lyricsflow.opt.emote_on", "lyricsflow.opt.emote_on.desc", () -> c().emoteOn, v -> c().emoteOn = v))
                 .add(new Ui.KeyBind("key.lyricsflow.emote", null, Keys.emote))
+                .add(new Ui.Chips("lyricsflow.opt.emote_pick", null, emoteNames(), () -> Math.floorMod(c().emoteId, dev.lyricsflow.fx.Emotes.IDS.length), i -> c().emoteId = i))
                 .add(
                     new Ui.Chips(
                         "lyricsflow.opt.emote_camera",
@@ -1783,6 +1795,7 @@ final class Pages {
                 .add(new Ui.KeyBind("key.lyricsflow.onoff", "lyricsflow.opt.toggle_key.desc", Keys.toggle))
                 .add(new Ui.KeyBind("key.lyricsflow.capes", null, Keys.capes))
                 .add(new Ui.KeyBind("key.lyricsflow.inspect", null, Keys.inspect))
+                .add(new Ui.KeyBind("key.lyricsflow.quick_adjust", null, Keys.quickAdjust))
                 .add(new Ui.KeyBind("key.lyricsflow.freelook", null, Keys.freelook))
                 .add(new Ui.KeyBind("key.lyricsflow.zoom", null, Keys.zoom))
                 .add(new Ui.KeyBind("key.lyricsflow.aspect_up", null, Keys.aspectUp))

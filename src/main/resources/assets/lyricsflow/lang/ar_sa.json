@@ -1143,5 +1143,13 @@
   "lyricsflow.opt.menu_fx.desc": "ثلج أو بتلات أو يراعات أو خفافيش داخل القائمة",
   "lyricsflow.opt.menu_click_fx": "تأثيرات النقر",
   "lyricsflow.opt.menu_click_fx.desc": "انفجار صغير بطابع السمة مع كل نقرة",
-  "lyricsflow.cosmetic.lazzyq": "Lazzyq"
+  "lyricsflow.cosmetic.lazzyq": "Lazzyq",
+  "key.lyricsflow.quick_adjust": "ضبط سريع (حجم اليد / مجال الرؤية)",
+  "lyricsflow.quick.hint": "العجلة: تغيير  ·  نقرة يسرى: التالي  ·  نقرة يمنى: إعادة ضبط  ·  اضغط مجددًا: إغلاق",
+  "lyricsflow.opt.emote_pick": "الحركة",
+  "lyricsflow.emote.muscleup": "Muscle-up",
+  "lyricsflow.opt.emote_try": "جرّب",
+  "lyricsflow.info.emote": "اضغط الزر وستؤدي شخصيتك الحركة المختارة. Muscle-up: يخرج عمود عقلة من الأرض. البقية هي حركات العرض من القائمة مع مؤثراتها. تنتهي عندما تمشي أو تقفز أو تضغط الزر مرة أخرى. حاليًا تراها أنت فقط.",
+  "lyricsflow.opt.quick_adjust": "ضبط سريع",
+  "lyricsflow.opt.quick_adjust.desc": "اضغط زر الضبط السريع (الزر الأوسط افتراضيًا) مرة لفتحه ومرة أخرى لإغلاقه. أثناء فتحه: العجلة تكبّر/تصغّر ما في يدك اليمنى أو اليسرى أو تغيّر مجال الرؤية، النقرة اليسرى: الإعداد التالي، النقرة اليمنى: إعادة ضبط."
 }

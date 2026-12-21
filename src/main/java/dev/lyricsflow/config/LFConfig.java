@@ -165,6 +165,10 @@ public class LFConfig {
     public boolean menuKeyMoved = false;
     /** Menü tuşu Sağ Shift'ten yeniden K'ya taşındı mı (bir kez). */
     public boolean menuKeyBackToK = false;
+    /** Bir kez: emote N'ye, pelerin tuşu boş; zoom ve silah inceleme kapalı. */
+    public boolean keysV2 = false;
+    /** Emote tuşunun oynattığı hareket (Emotes.IDS sırası). */
+    public int emoteId = 0;
     /** Zırh HUD'u. */
     public boolean hudArmor = false;
     public int armorX = -224, armorY = -22, armorBox = 22, armorSpacing = 2;
@@ -176,7 +180,7 @@ public class LFConfig {
     public int menuOpenAnim = 0;
     public boolean hideInScreenshots = true;
     /** Silah inceleme: tuşla eldeki eşyaya hareket yaptırır. */
-    public boolean inspectOn = true;
+    public boolean inspectOn = false;
     public int inspectStyle = 0;
     public int inspectHands = 0;
     public int inspectPlay = 0;
@@ -218,7 +222,7 @@ public class LFConfig {
     public float aspectRatio = 1.33F;
     public boolean aspectHands = false;
     /** Zoom: tuş modu (0 basılı tut, 1 aç/kapa), yakınlık, yumuşak geçiş, teker, hassasiyet, sinematik kamera. */
-    public boolean zoomOn = true;
+    public boolean zoomOn = false;
     public int zoomMode = 0;
     public float zoomLevel = 4.0F;
     public boolean zoomSmooth = true;

@@ -401,6 +401,7 @@ public final class ConfigManager {
             LFConfig c = GSON.fromJson(flatten(root), LFConfig.class);
             c.profiles = config.profiles;
             c.menuKeyBackToK = config.menuKeyBackToK;
+            c.keysV2 = config.keysV2;
             c.configVersion = 23;
             config = c;
             save();
@@ -412,6 +413,7 @@ public final class ConfigManager {
     public static void reset() {
         LFConfig fresh = new LFConfig();
         fresh.menuKeyBackToK = config.menuKeyBackToK;
+        fresh.keysV2 = config.keysV2;
         config = fresh;
         save();
     }

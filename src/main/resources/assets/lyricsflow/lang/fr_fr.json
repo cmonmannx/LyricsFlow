@@ -1143,5 +1143,13 @@
   "lyricsflow.opt.menu_fx.desc": "Neige, pétales, lucioles ou chauves-souris dans le menu",
   "lyricsflow.opt.menu_click_fx": "Effets de clic",
   "lyricsflow.opt.menu_click_fx.desc": "Une petite gerbe à thème à chaque clic",
-  "lyricsflow.cosmetic.lazzyq": "Lazzyq"
+  "lyricsflow.cosmetic.lazzyq": "Lazzyq",
+  "key.lyricsflow.quick_adjust": "Réglage rapide (taille de main / FOV)",
+  "lyricsflow.quick.hint": "Molette : modifier  ·  Clic gauche : suivant  ·  Clic droit : réinitialiser  ·  Rappuyer : fermer",
+  "lyricsflow.opt.emote_pick": "Mouvement",
+  "lyricsflow.emote.muscleup": "Muscle-up",
+  "lyricsflow.opt.emote_try": "Essayer",
+  "lyricsflow.info.emote": "Appuie sur la touche et ton personnage fait le mouvement choisi. Muscle-up : une barre de traction sort du sol. Les autres sont les mouvements de démonstration du menu, avec leurs effets. Ça s'arrête quand tu marches, sautes ou rappuies sur la touche. Pour l'instant, toi seul le vois.",
+  "lyricsflow.opt.quick_adjust": "Réglage rapide",
+  "lyricsflow.opt.quick_adjust.desc": "Appuie une fois sur la touche de réglage rapide (clic molette par défaut) pour l'ouvrir et une autre fois pour le fermer. Tant qu'il est ouvert : la molette change la taille de l'objet dans ta main droite ou gauche ou le FOV, clic gauche : réglage suivant, clic droit : réinitialiser."
 }

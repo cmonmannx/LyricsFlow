@@ -288,6 +288,61 @@ public final class MenuPose {
         return true;
     }
 
+    // ------------------------------------------------------------ oyun içi gösteri (emote)
+
+    /** Oyunda emote olarak oynayan gösteri hareketi (menü kapalıyken). */
+    private static String worldShow;
+    private static long worldStartNs;
+    private static float worldKey;
+    private static final float[] worldPose = new float[N];
+
+    private static boolean worldActive() {
+        return worldShow != null && !MenuCamera.active();
+    }
+
+    /** Gösteri hareketini oyunda başlatır; olmazsa false. */
+    public static boolean startWorldShow(String name) {
+        if (!ShowMoves.NAMES.contains(name) || !load()) {
+            return false;
+        }
+
+        worldShow = name;
+        worldStartNs = System.nanoTime();
+        worldKey += 1.0F;
+        System.arraycopy(REST, 0, worldPose, 0, N);
+        return true;
+    }
+
+    public static void stopWorldShow() {
+        worldShow = null;
+    }
+
+    public static float showSeconds(String name) {
+        return ShowMoves.seconds(name);
+    }
+
+    /** Oyundaki gösterinin o anki pozu; w: 0 = dinlenme pozu, 1 = tam hareket. */
+    public static void worldFrame(float t, float w) {
+        if (worldShow == null || !load()) {
+            return;
+        }
+
+        sample(worldShow, t, worldPose);
+        if (w < 1.0F) {
+            for (int c = 0; c < N; c++) {
+                worldPose[c] = REST[c] + (worldPose[c] - REST[c]) * w;
+            }
+        }
+    }
+
+    public static void applyWorldRoot(PoseStack ps) {
+        applyRoot(ps, worldPose);
+    }
+
+    public static void applyWorldModel(HumanoidModel<?> m) {
+        applyModel(m, worldPose, (System.nanoTime() - worldStartNs) * 1.0E-9F);
+    }
+
     /** Hareketler şu an bu oyuncuya uygulanıyor mu. */
     public static boolean appliesTo(int entityId) {
         LocalPlayer p = Minecraft.getInstance().player;
@@ -311,20 +366,36 @@ public final class MenuPose {
 
     /** Şu an oynayan hareketin adı (menü kapalıysa null). */
     public static String current() {
-        return director != null && MenuCamera.active() ? director.current : null;
+        if (director != null && MenuCamera.active()) {
+            return director.current;
+        }
+
+        return worldActive() ? worldShow : null;
     }
 
     /** Oynayan hareketin başladığı an ve o andan beri geçen süre (saniye). */
     public static float startedAt() {
+        if (!(director != null && MenuCamera.active()) && worldActive()) {
+            return -worldKey;
+        }
+
         return director == null ? 0.0F : director.started;
     }
 
     public static float since() {
+        if (!(director != null && MenuCamera.active()) && worldActive()) {
+            return (System.nanoTime() - worldStartNs) * 1.0E-9F;
+        }
+
         return director == null ? 0.0F : time - director.started;
     }
 
     /** Karakterin şu anki pozundan bir kanal (efektler ele, gövdeye tutunabilsin diye). */
     public static float ch(int channel) {
+        if (!(director != null && MenuCamera.active()) && worldActive()) {
+            return worldPose[channel];
+        }
+
         return pose[channel];
     }
 
@@ -401,6 +472,10 @@ public final class MenuPose {
 
     /** Kök hareketi (yürüme, sıçrama, dönme): `setupRotations` sonunda, ayak hizasında. */
     public static void applyRoot(PoseStack ps) {
+        applyRoot(ps, pose);
+    }
+
+    private static void applyRoot(PoseStack ps, float[] pose) {
         ps.translate(-pose[PX], pose[PY], -pose[PZ]);
         ps.mulPose(new Quaternionf().rotationXYZ(-pose[RX], pose[RY], -pose[RZ]));
     }
@@ -421,6 +496,10 @@ public final class MenuPose {
 
     /** Gövde, kafa, kollar ve bacaklar. Kafa, gövde ve kollar kalçadaki eklemle birlikte eğilir. */
     public static void applyModel(HumanoidModel<?> m) {
+        applyModel(m, pose, time);
+    }
+
+    private static void applyModel(HumanoidModel<?> m, float[] pose, float time) {
         ModelPart[] parts = {m.head, m.body, m.rightArm, m.leftArm, m.rightLeg, m.leftLeg};
         for (ModelPart p : parts) {
             p.resetPose();
